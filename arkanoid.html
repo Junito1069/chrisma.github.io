@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arkanoid Pro - Juego Avanzado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="arkanoid.css">
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Menú Principal -->
+    <div class="menu-container" id="menuContainer">
+        <div class="menu-content">
+            <h1 class="game-title">
+                <span class="title-glow">ARKANOID</span>
+                <span class="title-sub">PRO EDITION</span>
+            </h1>
+
+            <!-- Selector de Modo -->
+            <div class="menu-section">
+                <h2 class="section-title">MODO DE JUEGO</h2>
+                <div class="mode-selector">
+                    <div class="mode-card active" data-mode="levels">
+                        <div class="mode-icon">🎯</div>
+                        <h3>NIVELES</h3>
+                        <p>Completa niveles con tiempo límite</p>
+                    </div>
+                    <div class="mode-card" data-mode="endless">
+                        <div class="mode-icon">♾️</div>
+                        <h3>RÉCORD</h3>
+                        <p>Juego infinito sin tiempo</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selector de Bola -->
+            <div class="menu-section">
+                <h2 class="section-title">DISEÑO DE BOLA</h2>
+                <div class="ball-selector">
+                    <div class="ball-option active" data-ball="neon">
+                        <div class="ball-preview ball-neon"></div>
+                        <span>Neón</span>
+                    </div>
+                    <div class="ball-option" data-ball="fire">
+                        <div class="ball-preview ball-fire"></div>
+                        <span>Fuego</span>
+                    </div>
+                    <div class="ball-option" data-ball="ice">
+                        <div class="ball-preview ball-ice"></div>
+                        <span>Hielo</span>
+                    </div>
+                    <div class="ball-option" data-ball="plasma">
+                        <div class="ball-preview ball-plasma"></div>
+                        <span>Plasma</span>
+                    </div>
+                    <div class="ball-option" data-ball="galaxy">
+                        <div class="ball-preview ball-galaxy"></div>
+                        <span>Galaxia</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selector de Paddle -->
+            <div class="menu-section">
+                <h2 class="section-title">FORMA DE TABLA</h2>
+                <div class="paddle-selector">
+                    <div class="paddle-option active" data-paddle="classic">
+                        <div class="paddle-preview paddle-classic"></div>
+                        <span>Clásica</span>
+                    </div>
+                    <div class="paddle-option" data-paddle="curved">
+                        <div class="paddle-preview paddle-curved"></div>
+                        <span>Curva</span>
+                    </div>
+                    <div class="paddle-option" data-paddle="angular">
+                        <div class="paddle-preview paddle-angular"></div>
+                        <span>Angular</span>
+                    </div>
+                    <div class="paddle-option" data-paddle="diamond">
+                        <div class="paddle-preview paddle-diamond"></div>
+                        <span>Diamante</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón Iniciar -->
+            <button class="start-button" id="startButton">
+                <span class="button-text">INICIAR JUEGO</span>
+                <span class="button-glow"></span>
+            </button>
+
+            <!-- Récords -->
+            <div class="records">
+                <div class="record-item">
+                    <span>Mejor Nivel:</span>
+                    <span id="bestLevel">1</span>
+                </div>
+                <div class="record-item">
+                    <span>Mejor Puntuación:</span>
+                    <span id="bestScore">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor del Juego -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <!-- HUD Superior -->
+        <div class="hud">
+            <div class="hud-item">
+                <span class="hud-label">PUNTOS</span>
+                <span class="hud-value" id="score">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">NIVEL</span>
+                <span class="hud-value" id="level">1</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">VIDAS</span>
+                <span class="hud-value" id="lives">❤️❤️❤️</span>
+            </div>
+            <div class="hud-item" id="timerContainer">
+                <span class="hud-label">TIEMPO</span>
+                <span class="hud-value" id="timer">60</span>
+            </div>
+        </div>
+
+        <!-- Canvas del Juego -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Controles Móviles -->
+        <div class="mobile-controls" id="mobileControls">
+            <button class="control-btn" id="leftBtn">
+                <span class="arrow-left">◄</span>
+            </button>
+            <button class="control-btn" id="rightBtn">
+                <span class="arrow-right">►</span>
+            </button>
+        </div>
+
+        <!-- Botón Pausa -->
+        <button class="pause-button" id="pauseButton">⏸</button>
+    </div>
+
+    <!-- Modal de Victoria -->
+    <div class="modal" id="victoryModal">
+        <div class="modal-content victory">
+            <div class="modal-icon">🏆</div>
+            <h2 class="modal-title">¡NIVEL COMPLETADO!</h2>
+            <div class="modal-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Puntos</span>
+                    <span class="stat-value" id="victoryScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Bonus Tiempo</span>
+                    <span class="stat-value" id="timeBonus">0</span>
+                </div>
+            </div>
+            <button class="modal-button" id="nextLevelBtn">SIGUIENTE NIVEL</button>
+        </div>
+    </div>
+
+    <!-- Modal de Derrota -->
+    <div class="modal" id="defeatModal">
+        <div class="modal-content defeat">
+            <div class="modal-icon">💀</div>
+            <h2 class="modal-title">GAME OVER</h2>
+            <div class="modal-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Puntuación Final</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Nivel Alcanzado</span>
+                    <span class="stat-value" id="finalLevel">1</span>
+                </div>
+            </div>
+            <button class="modal-button" id="retryBtn">REINTENTAR</button>
+            <button class="modal-button secondary" id="menuBtn">MENÚ PRINCIPAL</button>
+        </div>
+    </div>
+
+    <!-- Modal de Pausa -->
+    <div class="modal" id="pauseModal">
+        <div class="modal-content pause">
+            <div class="modal-icon">⏸</div>
+            <h2 class="modal-title">PAUSA</h2>
+            <button class="modal-button" id="resumeBtn">CONTINUAR</button>
+            <button class="modal-button secondary" id="quitBtn">SALIR AL MENÚ</button>
+        </div>
+    </div>
+
+    <script src="arkanoid.js"></script>
+</body>
+</html>
