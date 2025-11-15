@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arkanoid Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="menu" class="menu">
+        <h1>Arkanoid</h1>
+        <div class="menu-section">
+            <h2>Select Paddle Shape</h2>
+            <div class="options">
+                <button class="option" data-paddle="rectangle">Rectangle</button>
+                <button class="option" data-paddle="rounded">Rounded</button>
+                <button class="option" data-paddle="triangle">Triangle</button>
+            </div>
+        </div>
+        <div class="menu-section">
+            <h2>Select Ball Type</h2>
+            <div class="options">
+                <button class="option" data-ball="normal">Normal</button>
+                <button class="option" data-ball="fire">Fire</button>
+                <button class="option" data-ball="ice">Ice</button>
+            </div>
+        </div>
+        <div class="menu-section">
+            <h2>Select Game Mode</h2>
+            <div class="options">
+                <button class="option" data-mode="level">Level Mode</button>
+                <button class="option" data-mode="record">Record Mode</button>
+            </div>
+        </div>
+        <button id="start-game" class="start-btn" disabled>Start Game</button>
+    </div>
+    <div id="game-container" class="game-container hidden">
+        <canvas id="game-canvas"></canvas>
+        <div id="controls" class="controls">
+            <button id="left-btn" class="control-btn">←</button>
+            <button id="right-btn" class="control-btn">→</button>
+        </div>
+        <div id="hud" class="hud">
+            <div>Score: <span id="score">0</span></div>
+            <div>Time: <span id="time">00:00</span></div>
+            <div>Lives: <span id="lives">3</span></div>
+        </div>
+    </div>
+    <div id="win-screen" class="screen hidden">
+        <h2>You Win!</h2>
+        <button class="restart-btn">Play Again</button>
+    </div>
+    <div id="lose-screen" class="screen hidden">
+        <h2>Game Over</h2>
+        <button class="restart-btn">Try Again</button>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
